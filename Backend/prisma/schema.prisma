@@ -1,0 +1,220 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  namaLengkap String
+  nik         String   @unique
+  umur        Int
+  nomorHp     String
+  alamat      String
+  wilayahRt   String   @default("")
+  email       String   @unique
+  emailVerified Boolean @default(true)
+  password    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  bookings    Booking[]
+  communityMemberships CommunityMembership[]
+  forumPosts ForumPost[]
+  forumComments ForumComment[]
+  forumLikes ForumPostLike[]
+  umkmProfile UmkmProfile?
+  registeredKulinerUmkm KulinerUmkm?
+  notifications Notification[]
+}
+
+model AdminRtRw {
+  id          Int      @id @default(autoincrement())
+  namaLengkap String
+  nik         String   @unique
+  umur        Int
+  nomorHp     String
+  alamat      String
+  email       String   @unique
+  password    String
+  jabatan     String
+  wilayahRt   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SuperAdmin {
+  id          Int      @id @default(autoincrement())
+  namaLengkap String
+  nomorHp     String
+  username    String   @unique
+  email       String   @unique
+  password    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Booking {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  facilityName String
+  bookingDate  DateTime @db.Date
+  timeSlot     String
+  activeSlotKey String?  @unique
+  status       String   @default("MENUNGGU")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([bookingDate, status])
+}
+
+model CommunityMembership {
+  id            Int      @id @default(autoincrement())
+  userId        Int
+  communityName String   @default("Komunitas UMKM Warga")
+  status        String   @default("AKTIF")
+  joinedAt      DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, communityName])
+  @@index([communityName, joinedAt])
+}
+
+model Facility {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  category    String   @default("")
+  description String   @db.Text
+  capacity    String
+  rate        String
+  location    String
+  image       String   @default("") @db.Text
+  features    String   @db.Text
+  available   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ForumPost {
+  id        Int             @id @default(autoincrement())
+  userId    Int
+  title     String          @db.VarChar(180)
+  content   String          @db.Text
+  category  String          @default("Umum")
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comments  ForumComment[]
+  likes     ForumPostLike[]
+
+  @@index([createdAt])
+  @@index([category, createdAt])
+}
+
+model ForumComment {
+  id        Int       @id @default(autoincrement())
+  postId    Int
+  userId    Int
+  content   String    @db.Text
+  createdAt DateTime  @default(now())
+  post      ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([postId, createdAt])
+}
+
+model ForumPostLike {
+  id        Int       @id @default(autoincrement())
+  postId    Int
+  userId    Int
+  createdAt DateTime  @default(now())
+  post      ForumPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([postId, userId])
+}
+
+model UmkmProfile {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @unique
+  name        String
+  category    String
+  description String   @db.Text
+  location    String
+  products    String   @db.Text
+  image       String   @default("") @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([category])
+}
+
+// Katalog menu chatbot. Dataset scraping dan usaha warga dibedakan melalui source;
+// usaha warga terhubung ke akun pemilik tanpa otomatis dianggap terverifikasi.
+model KulinerUmkm {
+  id                 Int          @id @default(autoincrement())
+  name               String       @unique @db.VarChar(180)
+  source             String       @default("DATASET") @db.VarChar(40)
+  verified           Boolean      @default(false)
+  registeredByUserId Int?         @unique
+  location           String       @default("") @db.VarChar(255)
+  orderContact       String       @default("") @db.VarChar(60)
+  openingHours       String       @default("") @db.VarChar(160)
+  description        String       @default("") @db.Text
+  image              String       @default("") @db.Text
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  registeredByUser   User?        @relation(fields: [registeredByUserId], references: [id], onDelete: Cascade)
+  menus              KulinerMenu[]
+
+}
+
+model KulinerMenu {
+  id          Int         @id @default(autoincrement())
+  umkmId      Int
+  category    String      @default("Makanan") @db.VarChar(40)
+  name        String      @db.VarChar(180)
+  description String      @default("") @db.Text
+  price       Int
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  umkm        KulinerUmkm @relation(fields: [umkmId], references: [id], onDelete: Cascade)
+
+  @@index([umkmId, price])
+  @@index([category, price])
+  @@index([name])
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  title     String
+  message   String   @db.Text
+  type      String   @default("INFO")
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+}
+
+model AuthActionToken {
+  id          Int      @id @default(autoincrement())
+  accountType String
+  accountId   Int
+  purpose     String
+  tokenHash   String   @unique
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([accountType, accountId, purpose])
+  @@index([expiresAt])
+}

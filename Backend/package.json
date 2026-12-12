@@ -1,0 +1,48 @@
+{
+  "name": "saga-backend",
+  "version": "1.0.0",
+  "description": "saga CRM Backend API",
+  "main": "dist/app.js",
+  "scripts": {
+    "dev": "nodemon src/app.ts",
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "import:kuliner": "ts-node scripts/import-kuliner-csv.ts",
+    "evaluate:kuliner": "ts-node scripts/evaluate-culinary.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.6.0",
+    "@types/multer": "^2.0.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "nodemailer": "^10.0.13",
+    "prisma": "^5.6.0",
+    "react-quill": "^2.0.0",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/node": "^20.9.0",
+    "@types/nodemailer": "^8.0.2",
+    "nodemon": "^3.0.1",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.2.2"
+  },
+  "keywords": [
+    "motoriz",
+    "crm",
+    "api",
+    "express",
+    "typescript"
+  ],
+  "author": "Saga Team",
+  "license": "ISC",
+  "type": "commonjs"
+}

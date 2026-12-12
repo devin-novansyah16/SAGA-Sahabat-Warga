@@ -1,0 +1,31 @@
+query,expected_category,expected_max_price,relevant_menu_ids
+Saya cari ayam maksimal dua puluh ribu,Makanan,20000,110;111;109;6;24
+Saya ingin nasi goreng dengan harga pas Rp10.000,Makanan,10000,5
+Ada menu mie ayam di bawah Rp15.000,Makanan,15000,19
+Cari sate ayam harga Rp15.000,Makanan,15000,6
+Rekomendasi makanan maksimal 12 ribu,Makanan,12000,59;7;29;122
+Mau ayam geprek harga 20 ribu,Makanan,20000,
+Saya pengen makanan yang harganya kurang dari 10.000,Makanan,10000,146;94;28;11
+Ada bakso harga 12 ribu,Makanan,12000,8
+Cari makanan dengan harga minimal Rp15.000,Makanan,15000,6;109;113;114;115;112
+Kasih rekomendasi makanan tanpa batas anggaran,Makanan,,48;72;49
+Saya mau minuman harga tepat Rp5.000,Minuman,5000,13;15;16;17;78
+Ada minuman maksimal 10 ribu?,Minuman,10000,146;17;13;15;16;78;12;14
+Carikan es teh di bawah Rp7.000,Minuman,7000,17;144;146;145
+Ada jus buah seharga Rp12.000?,Minuman,12000,
+Saya mencari minuman dengan harga lebih dari Rp10.000,Minuman,10000,132;149;208;135;167;180;136;
+Mau minuman budget Rp8.000,Minuman,8000,14;12;78;17;16;15;13;146
+Rekomendasikan es jeruk harga Rp5.000,Minuman,5000,13
+Cari minuman kurang dari enam ribu,Minuman,6000,146;13;15;16;17;78;12
+Saran minuman segar tanpa menyebut anggaran,Minuman,,
+Ada kopi dengan harga Rp15.000?,Minuman,15000,
+Saya ingin camilan harga pas Rp5.000,Camilan,5000,
+Rekomendasi camilan maksimal 10 ribu,Camilan,10000,94;95;87;193;203;89;92
+Ada gorengan di bawah Rp3.000?,Camilan,3000,
+Cari keripik harga Rp8.000,Camilan,8000,
+Cemilan pedas dengan budget Rp10.000,Camilan,10000,
+Saya cari makanan ringan seharga Rp7.000,Camilan,7000,118
+Camilan dengan harga minimal Rp5.000,Camilan,5000,203;89;92;189;205;188;197;93
+Rekomendasi snack di atas 10 ribu,Camilan,10000,186;104;194;199;184;198;200
+Kasih saran jajanan tanpa batas harga,Camilan,,94;95;182;87;193;203;89;92
+Ada jajanan harga Rp15.000?,Camilan,15000,
