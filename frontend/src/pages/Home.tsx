@@ -7,27 +7,6 @@ import type { PublicOverview } from "../utils/api";
 export default function Home() {
   const [overview, setOverview] = useState<PublicOverview | null>(null);
   useEffect(() => {
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes float {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-10px); }
-      }
-      .animate-float {
-        animation: float 3s ease-in-out infinite;
-      }
-      .animate-float-delayed {
-        animation: float 3s ease-in-out infinite 0.5s;
-      }
-    `;
-    document.head.appendChild(style);
-    
-    return () => {
-      document.head.removeChild(style);
-    };
-  }, []);
-
-  useEffect(() => {
     let active = true;
     getFacilities().then(() => getPublicOverview()).then((data) => { if (active) setOverview(data); }).catch(() => undefined);
     return () => { active = false; };
@@ -98,64 +77,51 @@ export default function Home() {
 
         {/* Right Column */}
         <div className="order-1 md:order-2 relative">
-          {/* Main Card */}
-          <div className="relative">
-            <div className="bg-gradient-to-br from-white to-green-50 rounded-[3rem] shadow-2xl p-8 md:p-10 transform hover:scale-[1.02] transition duration-500 border border-slate-100">
-              <div className="aspect-square relative">
-                <img
-                  src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                  alt="Komunitas digital dan teknologi"
-                  className="w-full h-full object-cover rounded-2xl"
-                />
-                
-                {/* Service status badge */}
-                <div className="absolute -top-4 -right-4 bg-gradient-to-r from-blue-500 to-cyan-400 text-white px-6 py-3 rounded-2xl shadow-lg z-10">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4" />
-                    <span className="font-bold">Layanan warga</span>
-                  </div>
+          {/* Main visual and compact overview cards */}
+          <div className="rounded-[2rem] border border-slate-100 bg-gradient-to-br from-white to-green-50 p-5 shadow-2xl sm:p-6">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                alt="Warga menggunakan teknologi untuk mengakses layanan digital"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute left-3 top-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-white shadow-lg sm:left-4 sm:top-4">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-4 w-4" />
+                  <span className="text-sm font-bold">Layanan warga</span>
                 </div>
               </div>
             </div>
 
-            {/* Floating Card 1 - Top Right */}
-            <div className="absolute -top-6 -right-6 bg-white rounded-2xl shadow-xl p-6 max-w-xs animate-float">
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-gradient-to-r from-green-100 to-emerald-100 rounded-xl">
-                  <TrendingUp className="w-6 h-6 text-green-600" />
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 shadow-sm sm:p-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+                  <TrendingUp className="h-5 w-5" />
                 </div>
-                <div>
-                  <p className="text-2xl font-bold text-slate-900">{overview?.discussions ?? '—'}</p>
-                  <p className="text-sm text-slate-600">Diskusi tersimpan</p>
+                <div className="min-w-0">
+                  <p className="text-xl font-bold leading-tight text-slate-900">{overview?.discussions ?? '—'}</p>
+                  <p className="whitespace-normal break-words text-xs leading-tight text-slate-600">Diskusi tersimpan</p>
                 </div>
               </div>
-            </div>
 
-            {/* Floating Card 2 - Bottom Left */}
-            <div className="absolute -bottom-6 -left-6 bg-gradient-to-r from-emerald-500 to-green-400 text-white rounded-2xl shadow-xl p-6 max-w-xs animate-float-delayed">
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-white/20 rounded-xl backdrop-blur-sm">
-                  <Building2 className="w-6 h-6" />
+              <div className="flex min-w-0 items-center gap-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-500 p-3 text-white shadow-sm sm:p-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20">
+                  <Building2 className="h-5 w-5" />
                 </div>
-                <div>
-                  <p className="text-2xl font-bold">{overview?.facilities ?? '—'}</p>
-                  <p className="text-sm text-emerald-100">Fasilitas dapat diajukan</p>
+                <div className="min-w-0">
+                  <p className="text-xl font-bold leading-tight">{overview?.facilities ?? '—'}</p>
+                  <p className="whitespace-normal break-words text-xs leading-tight text-emerald-50">Fasilitas aktif</p>
                 </div>
               </div>
-              <div className="mt-4 flex items-center gap-2 text-sm">
-                <CheckCircle className="w-4 h-4" />
-                <span>Aula, Lapangan, RPTRA</span>
-              </div>
-            </div>
 
-            {/* Floating Card 3 - Middle Right */}
-            <div className="absolute top-1/2 -right-12 bg-white rounded-2xl shadow-xl p-5 transform -translate-y-1/2 hidden lg:block">
-              <div className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-r from-amber-500 to-orange-400 text-white rounded-xl mb-3">
-                  <Users className="w-6 h-6" />
+              <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 shadow-sm sm:p-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+                  <Users className="h-5 w-5" />
                 </div>
-                <p className="font-bold text-slate-900">{overview?.memberships ?? '—'}</p>
-                <p className="text-sm text-slate-600">Anggota komunitas</p>
+                <div className="min-w-0">
+                  <p className="text-xl font-bold leading-tight text-slate-900">{overview?.memberships ?? '—'}</p>
+                  <p className="whitespace-normal break-words text-xs leading-tight text-slate-600">Anggota komunitas</p>
+                </div>
               </div>
             </div>
           </div>
