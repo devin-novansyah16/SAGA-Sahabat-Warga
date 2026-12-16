@@ -1,5 +1,5 @@
 const backendPort = import.meta.env.VITE_BACKEND_PORT || '3001';
-const API_BASE_URL = `http://localhost:${backendPort}`;
+const API_BASE_URL = import.meta.env.VITE_API_URL || `http://localhost:${backendPort}`;
 
 export class ApiError extends Error {
   status: number;
