@@ -4,10 +4,10 @@ import jwt from 'jsonwebtoken';
 import path from 'path';
 import fs from 'fs';
 import { v4 as uuidv4 } from 'uuid';
+import { put } from '@vercel/blob';
 
 const router = Router();
 const uploadDirectory = path.resolve(process.cwd(), 'uploads');
-fs.mkdirSync(uploadDirectory, { recursive: true });
 
 const extensions: Record<string, string> = {
   'image/jpeg': '.jpg',
@@ -17,11 +17,8 @@ const extensions: Record<string, string> = {
 };
 
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: (_req, _file, callback) => callback(null, uploadDirectory),
-    filename: (_req, file, callback) => callback(null, `${uuidv4()}${extensions[file.mimetype] || ''}`),
-  }),
-  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 4 * 1024 * 1024, files: 1 },
   fileFilter: (_req, file, callback) => {
     if (!extensions[file.mimetype]) { callback(new Error('Format gambar yang didukung: JPG, PNG, WEBP, atau GIF.')); return; }
     callback(null, true);
@@ -45,14 +42,32 @@ router.post('/image', requireUploader, (req: Request, res: Response, next: NextF
   upload.single('image')(req, res, (error: unknown) => {
     if (!error) { next(); return; }
     if (error instanceof multer.MulterError && error.code === 'LIMIT_FILE_SIZE') {
-      res.status(413).json({ message: 'Ukuran gambar maksimal 5 MB.' }); return;
+      res.status(413).json({ message: 'Ukuran gambar maksimal 4 MB.' }); return;
     }
     res.status(400).json({ message: error instanceof Error ? error.message : 'Gambar gagal diunggah.' });
   });
-}, (req: Request, res: Response): void => {
+}, async (req: Request, res: Response): Promise<void> => {
   if (!req.file) { res.status(400).json({ message: 'Pilih file gambar terlebih dahulu.' }); return; }
+  const filename = `${uuidv4()}${extensions[req.file.mimetype] || ''}`;
+
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    try {
+      const blob = await put(filename, req.file.buffer, {
+        access: 'public',
+        contentType: req.file.mimetype,
+        addRandomSuffix: false,
+      });
+      res.status(201).json({ message: 'Gambar berhasil diunggah.', url: blob.url });
+    } catch {
+      res.status(500).json({ message: 'Gambar gagal disimpan.' });
+    }
+    return;
+  }
+
+  fs.mkdirSync(uploadDirectory, { recursive: true });
+  fs.writeFileSync(path.join(uploadDirectory, filename), req.file.buffer);
   const baseUrl = process.env.PUBLIC_API_URL || `http://localhost:${process.env.PORT || 3001}`;
-  res.status(201).json({ message: 'Gambar berhasil diunggah.', url: `${baseUrl.replace(/\/$/, '')}/uploads/${req.file.filename}` });
+  res.status(201).json({ message: 'Gambar berhasil diunggah.', url: `${baseUrl.replace(/\/$/, '')}/uploads/${filename}` });
 });
 
 export default router;

@@ -21,7 +21,9 @@ app.use(cors({
   origin: origins
 }));
 app.use(express.json());
-app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
+if (process.env.VERCEL !== '1') {
+  app.use('/uploads', express.static(path.resolve(process.cwd(), 'uploads')));
+}
 
 // Routes
 app.use('/auth', authRoutes);
@@ -39,7 +41,11 @@ app.get('/', (req, res) => {
   res.send('Saga Backend API');
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+// Vercel runs the exported Express app as a serverless function.
+if (process.env.VERCEL !== '1') {
+  app.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
