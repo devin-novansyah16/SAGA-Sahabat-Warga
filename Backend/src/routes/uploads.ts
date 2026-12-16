@@ -3,7 +3,7 @@ import multer from 'multer';
 import jwt from 'jsonwebtoken';
 import path from 'path';
 import fs from 'fs';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 import { put } from '@vercel/blob';
 
 const router = Router();
@@ -48,7 +48,7 @@ router.post('/image', requireUploader, (req: Request, res: Response, next: NextF
   });
 }, async (req: Request, res: Response): Promise<void> => {
   if (!req.file) { res.status(400).json({ message: 'Pilih file gambar terlebih dahulu.' }); return; }
-  const filename = `${uuidv4()}${extensions[req.file.mimetype] || ''}`;
+  const filename = `${randomUUID()}${extensions[req.file.mimetype] || ''}`;
 
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     try {
