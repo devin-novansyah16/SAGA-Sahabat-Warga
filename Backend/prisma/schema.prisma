@@ -95,7 +95,7 @@ model Facility {
   capacity    String
   rate        String
   location    String
-  image       String   @default("") @db.Text
+  image       String   @default("") @db.VarChar(2048)
   features    String   @db.Text
   available   Boolean  @default(true)
   createdAt   DateTime @default(now())
@@ -149,7 +149,7 @@ model UmkmProfile {
   description String   @db.Text
   location    String
   products    String   @db.Text
-  image       String   @default("") @db.Text
+  image       String   @default("") @db.VarChar(2048)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -168,8 +168,8 @@ model KulinerUmkm {
   location           String       @default("") @db.VarChar(255)
   orderContact       String       @default("") @db.VarChar(60)
   openingHours       String       @default("") @db.VarChar(160)
-  description        String       @default("") @db.Text
-  image              String       @default("") @db.Text
+  description        String       @default("") @db.VarChar(3000)
+  image              String       @default("") @db.VarChar(2048)
   createdAt          DateTime     @default(now())
   updatedAt          DateTime     @updatedAt
   registeredByUser   User?        @relation(fields: [registeredByUserId], references: [id], onDelete: Cascade)
@@ -182,7 +182,7 @@ model KulinerMenu {
   umkmId      Int
   category    String      @default("Makanan") @db.VarChar(40)
   name        String      @db.VarChar(180)
-  description String      @default("") @db.Text
+  description String      @default("") @db.VarChar(3000)
   price       Int
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
