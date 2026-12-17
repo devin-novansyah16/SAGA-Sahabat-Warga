@@ -2,8 +2,7 @@ import {
   Target, Users, Shield, Heart, Globe, Award, 
   TrendingUp, CheckCircle,
   Building2, MapPin, Phone, Mail, CalendarDays,
-  Users as UsersIcon, Lightbulb,
-  Mail as MailIcon, X
+  Users as UsersIcon, Lightbulb, X
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -17,7 +16,6 @@ interface TeamMember {
   description: string;
   avatar: string;
   department: string;
-  email: string;
 }
 
 interface Milestone {
@@ -51,29 +49,26 @@ export default function TentangKami() {
     {
       id: 1,
       name: "Devin Novansyah",
-      role: "Project Manager & Backend Developer",
-      description: "Mengelola keseluruhan proyek dan mengembangkan sistem backend yang scalable. Berpengalaman dalam arsitektur sistem dan database management.",
+      role: "Project Manager & Chatbot Developer",
+      description: "Mengoordinasikan pengembangan SAGA serta mengembangkan chatbot rekomendasi kuliner dan pengelolaan katalog UMKM.",
       avatar: "DN",
-      department: "Leadership & Technology",
-      email: "devin.novansyah@sahabatwarga.id"
+      department: "Manajemen Proyek & Chatbot"
     },
     {
       id: 2,
       name: "Adil Saleh Makarim",
       role: "Frontend Developer & UI/UX Designer",
-      description: "Mendesain interface yang user-friendly dan mengembangkan frontend dengan React. Fokus pada pengalaman pengguna yang optimal.",
+      description: "Merancang pengalaman pengguna dan membangun antarmuka website warga, Admin RT/RW, serta panel Super Admin menggunakan React dan TypeScript.",
       avatar: "AS",
-      department: "Design & Development",
-      email: "adil.saleh@sahabatwarga.id"
+      department: "Frontend & UI/UX"
     },
     {
       id: 3,
       name: "Arnolddyaz Pascha Gemintang",
-      role: "UI/UX Designer & System Analyst",
-      description: "Mengembangkan fitur-fitur utama dan menganalisis kebutuhan sistem. Ahli dalam mengintegrasikan frontend dan backend.",
+      role: "Backend Developer",
+      description: "Mengembangkan RESTful API, skema basis data, autentikasi dan otorisasi, serta rekomendasi alternatif reservasi fasilitas.",
       avatar: "AG",
-      department: "Development & Analysis",
-      email: "arnolddyaz.gemintang@sahabatwarga.id"
+      department: "Backend & Sistem Reservasi"
     }
   ];
 
@@ -296,14 +291,6 @@ export default function TentangKami() {
 
                   <p className="text-slate-600 text-center mb-8">{member.description}</p>
 
-                  {/* Contact Info */}
-                  <div className="mb-6 p-4 bg-slate-50 rounded-xl">
-                    <div className="flex items-center gap-3 mb-3">
-                      <MailIcon className="w-4 h-4 text-slate-500" />
-                      <a href={`mailto:${member.email}`} className="text-sm text-slate-700 hover:text-emerald-700">{member.email}</a>
-                    </div>
-                  </div>
-
                 </div>
               </div>
             ))}
@@ -462,9 +449,9 @@ export default function TentangKami() {
             </div>
             <div className="mt-6 space-y-3">
               {[
-                { name: 'Devin Novansyah', role: 'Chatbot dan koordinasi proyek', url: 'https://www.linkedin.com/in/devin-novansyah/' },
-                { name: 'Adil Saleh Makarim', role: 'Frontend dan UI/UX', url: 'https://www.linkedin.com/in/adil-saleh-makarim-090236302/' },
-                { name: 'Arnolddyaz Pascha Gemintang', role: 'Backend dan rekomendasi reservasi', url: 'https://www.linkedin.com/in/arnolddyaz-pascha-gemintang-6264b9404/' },
+                { name: 'Devin Novansyah', role: 'Project Manager & Chatbot Developer', url: 'https://www.linkedin.com/in/devin-novansyah/' },
+                { name: 'Adil Saleh Makarim', role: 'Frontend Developer & UI/UX Designer', url: 'https://www.linkedin.com/in/adil-saleh-makarim-090236302/' },
+                { name: 'Arnolddyaz Pascha Gemintang', role: 'Backend Developer', url: 'https://www.linkedin.com/in/arnolddyaz-pascha-gemintang-6264b9404/' },
               ].map((member) => <a key={member.name} href={member.url} target="_blank" rel="noreferrer" onClick={() => setShowDeveloperChoices(false)} className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 p-4 transition hover:border-emerald-300 hover:bg-emerald-50">
                 <span><span className="block font-bold text-slate-900">{member.name}</span><span className="mt-1 block text-sm text-slate-500">{member.role}</span></span>
                 <span className="shrink-0 rounded-lg bg-[#0A66C2] px-3 py-2 text-sm font-bold text-white">LinkedIn</span>
