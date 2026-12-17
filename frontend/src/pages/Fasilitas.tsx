@@ -321,15 +321,15 @@ export default function Fasilitas() {
             <div className="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-3xl border border-blue-100">
               <h3 className="text-xl font-bold text-slate-900 mb-3">Butuh Bantuan?</h3>
               <p className="text-slate-600 mb-4">
-                Admin RT/RW dapat membantu menjawab pertanyaan tentang fasilitas di wilayah Anda.
+                Temukan jawaban tentang cara mengajukan booking, biaya, dan konfirmasi fasilitas.
               </p>
-              <Link to="/admin" className="block w-full rounded-xl bg-blue-600 py-3 text-center font-semibold text-white transition-colors hover:bg-blue-700">Buka halaman Admin RT/RW</Link>
+              <a href="#faq" className="block w-full rounded-xl bg-blue-600 py-3 text-center font-semibold text-white transition-colors hover:bg-blue-700">Lihat Pertanyaan Umum</a>
             </div>
           </div>
         </div>
 
         {/* FAQ Section */}
-        <div className="mt-16 bg-white p-8 rounded-3xl shadow-lg border border-slate-100">
+        <div id="faq" className="mt-16 scroll-mt-24 bg-white p-8 rounded-3xl shadow-lg border border-slate-100">
           <h3 className="text-2xl font-bold text-slate-900 mb-8 text-center">
             Pertanyaan Umum
           </h3>

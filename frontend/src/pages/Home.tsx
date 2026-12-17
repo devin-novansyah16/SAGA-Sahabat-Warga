@@ -181,6 +181,14 @@ export default function Home() {
               stats: "Rekomendasi sesuai menu dan anggaran",
               link: "/rekomendasi-kuliner"
             },
+            {
+              icon: <MessageSquare className="w-8 h-8" />,
+              title: "Forum Diskusi",
+              desc: "Bagikan informasi, ajukan pertanyaan, dan berdiskusi tentang kegiatan serta kebutuhan warga.",
+              color: "from-emerald-500 to-teal-500",
+              stats: "Ruang diskusi warga",
+              link: "/forum"
+            },
           ].map((f) => (
             <Link
               key={f.title}
