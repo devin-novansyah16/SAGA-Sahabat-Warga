@@ -21,6 +21,7 @@ interface TeamMember {
 }
 
 interface Milestone {
+  period: string;
   year: string;
   title: string;
   description: string;
@@ -69,33 +70,38 @@ export default function TentangKami() {
 
   const milestones: Milestone[] = [
     {
-      year: "Bulan 1",
-      title: "Ide Awal",
-      description: "Lahirnya ide platform digital untuk masyarakat yang dikembangkan oleh tiga mahasiswa berdedikasi",
+      period: "Sep",
+      year: "2026",
+      title: "Analisis Kebutuhan",
+      description: "Tim memetakan kebutuhan warga untuk reservasi fasilitas dan pencarian kuliner. Survei kebutuhan chatbot diikuti oleh 94 responden.",
       icon: <Lightbulb className="w-6 h-6" />
     },
     {
-      year: "Bulan 2-3",
-      title: "Development Phase",
-      description: "Pengembangan platform oleh tim tiga orang dengan fokus pada kebutuhan masyarakat",
+      period: "Okt",
+      year: "2026",
+      title: "Perancangan Sistem",
+      description: "Tim merancang antarmuka website, arsitektur frontend dan backend, basis data, serta alur rekomendasi reservasi dan chatbot kuliner.",
       icon: <Users className="w-6 h-6" />
     },
     {
-      year: "Bulan 4",
-      title: "Platform Launch",
-      description: "Peluncuran beta platform dengan fitur-fitur utama untuk warga",
+      period: "Okt–Nov",
+      year: "2026",
+      title: "Pengembangan dan Integrasi",
+      description: "Frontend, RESTful API, pengelolaan UMKM, rekomendasi alternatif reservasi, dan chatbot kuliner dikembangkan lalu diintegrasikan.",
       icon: <Globe className="w-6 h-6" />
     },
     {
-      year: "Bulan 5",
-      title: "Community Growth",
-      description: "Ekspansi ke beberapa komunitas warga dengan sistem yang stabil",
+      period: "Nov–Des",
+      year: "2026",
+      title: "Pengujian dan Evaluasi",
+      description: "Tim menguji aturan rekomendasi reservasi melalui skenario dan kasus acak, serta mengevaluasi chatbot menggunakan kueri dan menu acuan.",
       icon: <TrendingUp className="w-6 h-6" />
     },
     {
-      year: "Bulan 6",
-      title: "Future Vision",
-      description: "Target pengembangan fitur advanced dan ekspansi ke lebih banyak daerah",
+      period: "Des",
+      year: "2026",
+      title: "Penyempurnaan Prototipe",
+      description: "Tim meninjau hasil pengujian, menyempurnakan prototipe, dan menyiapkan dokumentasi serta demonstrasi Capstone.",
       icon: <Target className="w-6 h-6" />
     }
   ];
@@ -223,8 +229,8 @@ export default function TentangKami() {
                   {/* Year Badge */}
                   <div className="relative z-10 w-24 h-24 bg-white rounded-2xl shadow-xl border border-slate-100 flex items-center justify-center">
                     <div className="text-center">
-                      <div className="text-2xl font-bold text-green-600">{milestone.year}</div>
-                      <div className="text-sm text-slate-600">Tahun</div>
+                      <div className="text-lg font-bold text-green-600">{milestone.period}</div>
+                      <div className="text-sm text-slate-600">{milestone.year}</div>
                     </div>
                   </div>
 
