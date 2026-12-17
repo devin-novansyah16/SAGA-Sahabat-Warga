@@ -3,7 +3,7 @@ import {
   TrendingUp, CheckCircle,
   Building2, MapPin, Phone, Mail, CalendarDays,
   Users as UsersIcon, Lightbulb,
-  Mail as MailIcon
+  Mail as MailIcon, X
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
@@ -37,7 +37,16 @@ interface Value {
 
 export default function TentangKami() {
   const [overview, setOverview] = useState<PublicOverview | null>(null);
+  const [showDeveloperChoices, setShowDeveloperChoices] = useState(false);
   useEffect(() => { getPublicOverview().then(setOverview).catch(() => undefined); }, []);
+  useEffect(() => {
+    if (!showDeveloperChoices) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setShowDeveloperChoices(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [showDeveloperChoices]);
   const teamMembers: TeamMember[] = [
     {
       id: 1,
@@ -430,15 +439,39 @@ export default function TentangKami() {
               >
                 Daftar sebagai Pengguna
               </Link>
-              <Link
-                to="/kontak"
+              <button
+                type="button"
+                onClick={() => setShowDeveloperChoices(true)}
                 className="px-10 py-4 bg-transparent border-2 border-white text-white rounded-2xl font-bold hover:bg-white/10 transition-all duration-300"
               >
                 Hubungi Tim Pengembang
-              </Link>
+              </button>
             </div>
           </div>
         </div>
+
+        {showDeveloperChoices && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 px-4 py-8" role="dialog" aria-modal="true" aria-labelledby="developer-contact-title" onClick={(event) => { if (event.target === event.currentTarget) setShowDeveloperChoices(false); }}>
+          <section className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl md:p-8">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold text-emerald-700">SAGA Sahabat Warga</p>
+                <h2 id="developer-contact-title" className="mt-1 text-2xl font-extrabold text-slate-900">Pilih anggota tim</h2>
+                <p className="mt-2 text-sm text-slate-600">Pilih profil LinkedIn anggota yang ingin kamu hubungi.</p>
+              </div>
+              <button type="button" aria-label="Tutup pilihan anggota" onClick={() => setShowDeveloperChoices(false)} className="rounded-xl p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800"><X size={20} /></button>
+            </div>
+            <div className="mt-6 space-y-3">
+              {[
+                { name: 'Devin Novansyah', role: 'Chatbot dan koordinasi proyek', url: 'https://www.linkedin.com/in/devin-novansyah/' },
+                { name: 'Adil Saleh Makarim', role: 'Frontend dan UI/UX', url: 'https://www.linkedin.com/in/adil-saleh-makarim-090236302/' },
+                { name: 'Arnolddyaz Pascha Gemintang', role: 'Backend dan rekomendasi reservasi', url: 'https://www.linkedin.com/in/arnolddyaz-pascha-gemintang-6264b9404/' },
+              ].map((member) => <a key={member.name} href={member.url} target="_blank" rel="noreferrer" onClick={() => setShowDeveloperChoices(false)} className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 p-4 transition hover:border-emerald-300 hover:bg-emerald-50">
+                <span><span className="block font-bold text-slate-900">{member.name}</span><span className="mt-1 block text-sm text-slate-500">{member.role}</span></span>
+                <span className="shrink-0 rounded-lg bg-[#0A66C2] px-3 py-2 text-sm font-bold text-white">LinkedIn</span>
+              </a>)}
+            </div>
+          </section>
+        </div>}
 
         {/* Contact Info */}
         <div className="mt-20 grid md:grid-cols-3 gap-8">
