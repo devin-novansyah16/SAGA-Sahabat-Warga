@@ -24,12 +24,11 @@ export default function Home() {
           </span>
 
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight text-slate-900 mb-6">
-            Bangun <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-500">Komunitas</span> Lebih Baik
+            Layanan <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-500">Warga</span> Lebih Mudah
           </h1>
 
           <p className="mt-4 text-xl text-slate-600 max-w-xl leading-relaxed">
-            Platform digital terpadu untuk warga dalam mengelola fasilitas publik, 
-            mendukung UMKM lokal, dan membangun komunitas yang aktif, transparan, & berkelanjutan.
+            Platform digital untuk mengajukan reservasi fasilitas publik, menemukan UMKM kuliner lokal, dan berdiskusi dengan warga.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4 items-center">
@@ -81,8 +80,8 @@ export default function Home() {
           <div className="rounded-[2rem] border border-slate-100 bg-gradient-to-br from-white to-green-50 p-5 shadow-2xl sm:p-6">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
               <img
-                src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
-                alt="Warga menggunakan teknologi untuk mengakses layanan digital"
+                src="/saga-neighborhood.jpeg"
+                alt="Suasana lingkungan warga dengan fasilitas dan kegiatan sehari-hari"
                 className="h-full w-full object-cover"
               />
               <div className="absolute left-3 top-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 px-4 py-2 text-white shadow-lg sm:left-4 sm:top-4">
@@ -93,14 +92,14 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 shadow-sm sm:p-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
                   <TrendingUp className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xl font-bold leading-tight text-slate-900">{overview?.discussions ?? '—'}</p>
-                  <p className="whitespace-normal break-words text-xs leading-tight text-slate-600">Diskusi tersimpan</p>
+                  <p className="whitespace-normal break-words text-xs leading-tight text-slate-600">Postingan forum</p>
                 </div>
               </div>
 
@@ -114,15 +113,6 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="flex min-w-0 items-center gap-3 rounded-2xl border border-slate-100 bg-white p-3 shadow-sm sm:p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
-                  <Users className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xl font-bold leading-tight text-slate-900">{overview?.memberships ?? '—'}</p>
-                  <p className="whitespace-normal break-words text-xs leading-tight text-slate-600">Anggota komunitas</p>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -151,7 +141,7 @@ export default function Home() {
             Layanan Utama Kami
           </h2>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-            Solusi lengkap untuk kebutuhan komunitas dan lingkungan Anda
+            Layanan digital untuk kebutuhan warga dan lingkungan
           </p>
         </div>
 
@@ -236,14 +226,14 @@ export default function Home() {
             {
               number: "02",
               title: "Jelajahi Layanan",
-              desc: "Akses semua layanan mulai dari booking fasilitas hingga forum UMKM.",
+              desc: "Akses booking fasilitas, katalog UMKM, forum diskusi warga, dan chatbot kuliner.",
               icon: <Bell className="w-6 h-6" />,
               color: "from-green-500 to-emerald-500"
             },
             {
               number: "03",
               title: "Berpartisipasi",
-              desc: "Mulai booking, berdiskusi, dan bangun komunitas bersama warga lainnya.",
+              desc: "Ajukan booking, berdiskusi di forum warga, dan temukan menu UMKM kuliner.",
               icon: <Heart className="w-6 h-6" />,
               color: "from-purple-500 to-pink-500"
             },
@@ -281,7 +271,7 @@ export default function Home() {
               {
                 icon: <Zap className="w-6 h-6" />,
                 title: "Efisiensi Waktu",
-                desc: "Kelola semua kebutuhan komunitas dalam satu platform tanpa perlu keluar rumah.",
+              desc: "Akses booking fasilitas, katalog kuliner, dan forum warga dari satu platform.",
                 color: "text-amber-600",
                 bg: "bg-amber-100"
               },
@@ -338,7 +328,7 @@ export default function Home() {
           
           <div className="relative z-10">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              Siap Membangun Komunitas?
+              Siap Menggunakan Layanan SAGA?
             </h2>
             <p className="text-xl mb-10 max-w-2xl mx-auto text-green-100">
               Bergabunglah untuk membangun lingkungan yang lebih baik
@@ -392,7 +382,7 @@ export default function Home() {
                 </div>
               </div>
               <p className="text-slate-600 max-w-md">
-                Membantu warga mengelola fasilitas publik, mendukung UMKM lokal, dan membangun komunitas yang aktif & transparan.
+                Membantu warga mengelola reservasi fasilitas, menemukan UMKM kuliner, dan berdiskusi melalui forum warga.
               </p>
             </div>
             
@@ -421,7 +411,7 @@ export default function Home() {
               Platform ini dikembangkan untuk mendukung Tujuan Pembangunan Berkelanjutan (SDGs)
             </p>
             <div className="flex flex-wrap justify-center gap-8 mt-6">
-              <span className="text-sm text-slate-500 flex items-center gap-2">🏘️ Komunitas Inklusif</span>
+              <span className="text-sm text-slate-500 flex items-center gap-2">🏘️ Layanan untuk Warga</span>
               <span className="text-sm text-slate-500 flex items-center gap-2">🌿 Lingkungan Berkelanjutan</span>
               <span className="text-sm text-slate-500 flex items-center gap-2">💼 Ekonomi Lokal</span>
             </div>
