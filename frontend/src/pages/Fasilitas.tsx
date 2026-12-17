@@ -6,7 +6,6 @@ import {
 } from "lucide-react";
 import BookingModal from "../components/BookingModal";
 import { getFacilities } from "../utils/api";
-import { Link } from "react-router-dom";
 
 interface Facility {
   id: number;
