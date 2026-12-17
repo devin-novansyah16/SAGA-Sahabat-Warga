@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
 import { 
-  Home, Building2, Store, Users, Bell, MessageSquareText,
+  Home, Building2, Store, Users, Bell, MessageSquareText, MessagesSquare,
   LogOut, User, Menu, X 
 } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -54,6 +54,7 @@ export default function Navbar() {
     { to: "/", label: "Home", icon: <Home className="w-4 h-4" /> },
     { to: "/fasilitas", label: "Fasilitas", icon: <Building2 className="w-4 h-4" /> },
     { to: "/umkm", label: "UMKM", icon: <Store className="w-4 h-4" /> },
+    { to: "/forum", label: "Forum Diskusi", icon: <MessagesSquare className="w-4 h-4" /> },
     { to: "/rekomendasi-kuliner", label: "Chatbot Kuliner", icon: <MessageSquareText className="w-4 h-4" /> },
     { to: "/tentang-kami", label: "Tentang Kami", icon: <Users className="w-4 h-4" /> },
   ];
@@ -82,13 +83,13 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-0.5">
               {navItems.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `relative px-6 py-2.5 rounded-xl font-medium transition-all duration-300 flex items-center gap-2 ${
+                    `relative whitespace-nowrap px-4 py-2.5 rounded-xl font-medium transition-all duration-300 flex items-center gap-2 ${
                       isActive 
                         ? "text-green-700 bg-gradient-to-r from-green-50 to-emerald-50" 
                         : "text-slate-700 hover:text-green-600 hover:bg-slate-50"
