@@ -301,7 +301,7 @@ export function getRegionalResidents(token: string) {
 }
 
 export function getRegionalBookings(token: string) {
-  return request<{ items: { id: number; name: string; email: string; phone: string; facilityName: string; bookingDate: string; timeSlot: string; status: string; createdAt: string }[] }>('/regional/bookings', authOptions(token));
+  return request<{ items: { id: number; name: string; email: string; phone: string; wilayahRt: string; facilityName: string; bookingDate: string; timeSlot: string; status: string; createdAt: string }[] }>('/regional/bookings', authOptions(token));
 }
 
 export function updateRegionalBooking(token: string, id: number, status: 'DIKONFIRMASI' | 'DITOLAK') {

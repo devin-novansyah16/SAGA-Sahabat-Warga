@@ -4,7 +4,7 @@ import { CalendarDays, Edit, LogOut, Save, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ApiError, cancelWargaBooking, getWargaBookings, getWargaProfile, updateWargaProfile } from '../utils/api';
 import type { WargaBooking, WargaProfile } from '../utils/api';
-import { canonicalRegion, RT_RW_AREAS } from '../utils/regions';
+import { canonicalRegion, formatWargaRegion, RT_RW_AREAS } from '../utils/regions';
 
 export default function Profile() {
   const navigate = useNavigate();
@@ -74,7 +74,7 @@ export default function Profile() {
 
   const inputClass = 'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-emerald-500';
   return <main className="min-h-screen bg-slate-50 px-4 pb-16 pt-24 md:px-8"><div className="mx-auto max-w-5xl">
-    <header className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-emerald-700 to-green-500 p-7 text-white shadow-lg"><div className="flex items-center gap-4"><div className="grid h-16 w-16 place-items-center rounded-2xl bg-white/15 text-2xl font-bold">{profile.namaLengkap.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()}</div><div><p className="text-sm text-emerald-100">Profil warga</p><h1 className="text-2xl font-bold">{profile.namaLengkap}</h1><p className="mt-1 text-sm text-emerald-100">{profile.email}</p></div></div><button onClick={logout} className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold hover:bg-white/25"><LogOut size={16} /> Keluar</button></header>
+    <header className="mb-7 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-emerald-700 to-green-500 p-7 text-white shadow-lg"><div className="flex items-center gap-4"><div className="grid h-16 w-16 place-items-center rounded-2xl bg-white/15 text-2xl font-bold">{profile.namaLengkap.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()}</div><div><p className="text-sm text-emerald-100">Profil warga</p><h1 className="text-2xl font-bold">{profile.namaLengkap}</h1><p className="mt-1 text-sm font-semibold text-emerald-100">{formatWargaRegion(profile.wilayahRt)}</p><p className="mt-1 text-sm text-emerald-100">{profile.email}</p></div></div><button onClick={logout} className="inline-flex items-center gap-2 rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold hover:bg-white/25"><LogOut size={16} /> Keluar</button></header>
     {(error || notice) && <p role="status" className={`mb-5 rounded-xl p-3 text-sm ${error ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-700'}`}>{error || notice}</p>}
     <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
       <section className="rounded-2xl border bg-white p-6 shadow-sm"><div className="mb-5 flex items-center justify-between"><div><h2 className="text-xl font-bold">Informasi akun</h2><p className="mt-1 text-sm text-slate-500">Data diambil langsung dari akun Anda.</p></div><button onClick={() => setEditing((value) => !value)} className="inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold text-emerald-700">{editing ? <X size={16} /> : <Edit size={16} />}{editing ? 'Batal' : 'Edit'}</button></div>

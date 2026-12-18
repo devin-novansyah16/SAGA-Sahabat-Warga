@@ -28,22 +28,26 @@ async function getScope(adminId: number) {
   const adminRegion = parseRegion(admin.wilayahRt);
   if (!adminRegion) throw new Error('Wilayah akun admin belum memiliki format yang dikenali.');
   const users = await prisma.user.findMany({ select: { id: true, wilayahRt: true } });
-  const userIds = users.filter((user) => {
+  const sameRwUsers = users.filter((user) => {
     const userRegion = parseRegion(user.wilayahRt);
-    if (!userRegion || userRegion.rw !== adminRegion.rw) return false;
-    return admin.jabatan === 'RW' || userRegion.rt === adminRegion.rt;
-  }).map((user) => user.id);
-  return { admin, userIds };
+    return userRegion !== null && userRegion.rw === adminRegion.rw;
+  });
+  const userIds = sameRwUsers.filter((user) =>
+    admin.jabatan === 'RW' || parseRegion(user.wilayahRt)?.rt === adminRegion.rt
+  ).map((user) => user.id);
+  // Facilities are shared across RTs within the same RW.
+  const bookingUserIds = sameRwUsers.map((user) => user.id);
+  return { admin, userIds, bookingUserIds };
 }
 
 router.get('/overview', async (_req: Request, res: Response): Promise<void> => {
   try {
-    const { admin, userIds } = await getScope(res.locals.adminId as number);
+    const { admin, userIds, bookingUserIds } = await getScope(res.locals.adminId as number);
     const [residents, bookings, memberships, pendingBookings] = await prisma.$transaction([
       prisma.user.count({ where: { id: { in: userIds } } }),
-      prisma.booking.count({ where: { userId: { in: userIds } } }),
+      prisma.booking.count({ where: { userId: { in: bookingUserIds } } }),
       prisma.communityMembership.count({ where: { userId: { in: userIds } } }),
-      prisma.booking.count({ where: { status: 'MENUNGGU', userId: { in: userIds } } }),
+      prisma.booking.count({ where: { status: 'MENUNGGU', userId: { in: bookingUserIds } } }),
     ]);
     res.json({ admin: { name: admin.namaLengkap, role: admin.jabatan, region: admin.wilayahRt }, residents, bookings, memberships, pendingBookings });
   } catch (error) { console.error('Gagal mengambil ringkasan wilayah:', error); res.status(500).json({ message: 'Ringkasan wilayah gagal dimuat.' }); }
@@ -59,13 +63,13 @@ router.get('/residents', async (_req: Request, res: Response): Promise<void> => 
 
 router.get('/bookings', async (_req: Request, res: Response): Promise<void> => {
   try {
-    const { userIds } = await getScope(res.locals.adminId as number);
+    const { bookingUserIds } = await getScope(res.locals.adminId as number);
     const items = await prisma.booking.findMany({
-      where: { userId: { in: userIds } },
-      include: { user: { select: { namaLengkap: true, email: true, nomorHp: true } } },
+      where: { userId: { in: bookingUserIds } },
+      include: { user: { select: { namaLengkap: true, email: true, nomorHp: true, wilayahRt: true } } },
       orderBy: { createdAt: 'desc' },
     });
-    res.json({ items: items.map((item) => ({ id: item.id, name: item.user.namaLengkap, email: item.user.email, phone: item.user.nomorHp, facilityName: item.facilityName, bookingDate: item.bookingDate, timeSlot: item.timeSlot, status: item.status, createdAt: item.createdAt })) });
+    res.json({ items: items.map((item) => ({ id: item.id, name: item.user.namaLengkap, email: item.user.email, phone: item.user.nomorHp, wilayahRt: item.user.wilayahRt, facilityName: item.facilityName, bookingDate: item.bookingDate, timeSlot: item.timeSlot, status: item.status, createdAt: item.createdAt })) });
   } catch (error) { console.error('Gagal mengambil booking wilayah:', error); res.status(500).json({ message: 'Daftar booking wilayah gagal dimuat.' }); }
 });
 
@@ -74,23 +78,27 @@ router.patch('/bookings/:id/status', async (req: Request, res: Response): Promis
   const status = req.body?.status;
   if (!Number.isInteger(id) || id < 1 || !['DIKONFIRMASI', 'DITOLAK'].includes(status)) { res.status(400).json({ message: 'ID atau status booking tidak valid.' }); return; }
   try {
-    const { userIds } = await getScope(res.locals.adminId as number);
+    const { admin, bookingUserIds } = await getScope(res.locals.adminId as number);
     const booking = await prisma.$transaction(async (tx) => {
       const result = await tx.booking.updateMany({
-        where: { id, status: 'MENUNGGU', userId: { in: userIds } },
+        where: { id, status: 'MENUNGGU', userId: { in: bookingUserIds } },
         data: { status, ...(status === 'DITOLAK' ? { activeSlotKey: null } : {}) },
       });
       if (!result.count) return null;
       const changedBooking = await tx.booking.findUniqueOrThrow({ where: { id }, select: { userId: true, facilityName: true, bookingDate: true, timeSlot: true, status: true } });
+      const region = parseRegion(admin.wilayahRt);
+      const adminLabel = admin.jabatan === 'RT' && region?.rt != null
+        ? `Admin RT ${String(region.rt).padStart(2, '0')} / RW ${String(region.rw).padStart(2, '0')}`
+        : `Admin RW ${String(region?.rw).padStart(2, '0')}`;
       await tx.notification.create({ data: {
         userId: changedBooking.userId,
         title: changedBooking.status === 'DIKONFIRMASI' ? 'Booking dikonfirmasi' : 'Booking ditolak',
-        message: `Booking ${changedBooking.facilityName} tanggal ${changedBooking.bookingDate.toISOString().slice(0, 10)} (${changedBooking.timeSlot}) ${changedBooking.status === 'DIKONFIRMASI' ? 'telah dikonfirmasi' : 'ditolak'} oleh Admin RT/RW.`,
+        message: `Booking ${changedBooking.facilityName} tanggal ${changedBooking.bookingDate.toISOString().slice(0, 10)} (${changedBooking.timeSlot}) ${changedBooking.status === 'DIKONFIRMASI' ? 'telah dikonfirmasi' : 'ditolak'} oleh ${adminLabel}.`,
         type: 'BOOKING_STATUS',
       } });
       return changedBooking;
     });
-    if (!booking) { res.status(404).json({ message: 'Booking menunggu tidak ditemukan dalam wilayah akun ini.' }); return; }
+    if (!booking) { res.status(404).json({ message: 'Booking menunggu tidak ditemukan dalam RW akun ini.' }); return; }
     res.json({ message: status === 'DIKONFIRMASI' ? 'Booking dikonfirmasi.' : 'Booking ditolak.' });
   } catch (error) { console.error('Gagal mengubah status booking wilayah:', error); res.status(500).json({ message: 'Status booking gagal diubah.' }); }
 });

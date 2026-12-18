@@ -4,6 +4,13 @@ export const RT_RW_AREAS = Array.from({ length: 5 }, (_, index) =>
 
 export const RW_AREA = 'RW 04';
 
+export function formatWargaRegion(value: string): string {
+  const rt = value.match(/RT\s*0*(\d+)/i)?.[1];
+  const rw = value.match(/RW\s*0*(\d+)/i)?.[1];
+  if (!rt || !rw) return 'Wilayah belum diisi';
+  return `Warga RT ${rt.padStart(2, '0')} · RW ${rw.padStart(2, '0')}`;
+}
+
 /** Convert older free-text values such as `rt01/rw04` to the current label. */
 export function canonicalRegion(value: string): string {
   const rt = value.match(/RT\s*0*(\d+)/i)?.[1];

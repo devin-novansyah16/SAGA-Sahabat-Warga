@@ -134,7 +134,7 @@ router.patch('/bookings/:id/status', async (req: Request, res: Response): Promis
       await tx.notification.create({ data: {
         userId: changedBooking.userId,
         title: changedBooking.status === 'DIKONFIRMASI' ? 'Booking dikonfirmasi' : 'Booking ditolak',
-        message: `Booking ${changedBooking.facilityName} tanggal ${changedBooking.bookingDate.toISOString().slice(0, 10)} (${changedBooking.timeSlot}) ${changedBooking.status === 'DIKONFIRMASI' ? 'telah dikonfirmasi' : 'ditolak'} oleh admin.`,
+        message: `Booking ${changedBooking.facilityName} tanggal ${changedBooking.bookingDate.toISOString().slice(0, 10)} (${changedBooking.timeSlot}) ${changedBooking.status === 'DIKONFIRMASI' ? 'telah dikonfirmasi' : 'ditolak'} oleh Super Admin.`,
         type: 'BOOKING_STATUS',
       } });
       return changedBooking;
